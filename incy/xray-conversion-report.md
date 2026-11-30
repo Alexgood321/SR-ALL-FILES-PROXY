@@ -5,14 +5,14 @@
 ## Source of truth
 
 - `config/remote.conf` — SHA256 `78b60dd2c6a1c63ba863d07f56ee0035f747f5309a188d941e1ecf72059098d4`
-- `modules/Unified-Routing-System-DNS.sgmodule` — SHA256 `2a360dc69ff38cb47ee3d6b5da0fcf69d8d100171207b3ea4444a4d703c2664b`
+- `modules/Unified-Routing-System-DNS.sgmodule` — SHA256 `d196a260ea64d5c4b2162440c7ad29e64add8bf31e1cf8ca480aba225ba9726b`
 - `modules/Ads-Privacy-Block.sgmodule` — SHA256 `4cc4c2605f59978ad83ea9bf2d2605f78b6b3173eebee0d9250312a33363bd38`
 - YouTube/MITM файлы: **не используются**.
 
 ## Сгенерированная нативная policy
 
 - `https://raw.githubusercontent.com/Alexgood321/SR-ALL-FILES-PROXY/main/incy/xray-policy.json`
-- Routing rules: **478**
+- Routing rules: **480**
 - Selective System DNS matchers: **300**
 - Назначение: Sub-Store встраивает эти `dns` + `routing` в каждый INCY Full Xray server config.
 - Артефакт не создаёт `autorouting`, routing header или отдельный routing profile (No `autorouting`).
@@ -40,7 +40,7 @@ DNS ARCHITECTURE: IMPLEMENTED STATICALLY. DNS PARITY: NOT TESTED.
 
 ## Количество по статусам
 
-- `CONFIRMED STATIC MAPPING`: 427
+- `CONFIRMED STATIC MAPPING`: 429
 - `NOT PORTED`: 1
 - `NOT PORTED / COVERAGE CHECK`: 6
 - `NOT PORTED / REQUIRES E2E`: 2

@@ -1104,6 +1104,13 @@
       },
       {
         "domain": [
+          "domain:kino.watch"
+        ],
+        "type": "field",
+        "outboundTag": "proxy"
+      },
+      {
+        "domain": [
           "domain:mi.com"
         ],
         "type": "field",
@@ -2204,6 +2211,13 @@
         ],
         "type": "field",
         "outboundTag": "proxy"
+      },
+      {
+        "domain": [
+          "domain:cdntogo.net"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
       },
       {
         "domain": [
