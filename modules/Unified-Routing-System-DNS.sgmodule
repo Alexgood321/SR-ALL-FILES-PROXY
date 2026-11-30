@@ -1,7 +1,7 @@
-#!name=Unified Routing + System DNS v1.23
+#!name=Unified Routing + System DNS v1.24
 #!desc=Единый модуль DIRECT/PROXY + выборочный System DNS. Использовать вместе с remote.conf.
 #!author=OpenAI + user
-#!version=1.23
+#!version=1.24
 
 # =============================================================================
 # ПАМЯТКА / НАЗНАЧЕНИЕ
@@ -39,6 +39,7 @@
 #   - Apple: DIRECT + выборочный System DNS
 #   - BiP
 #   - JumpDesktop
+#   - KinoPub: сайт PROXY, CDN видеотрансляций DIRECT
 #   - Manual DIRECT
 #   - Manual PROXY
 #   - MAX Messenger IP-check endpoints: DIRECT
@@ -124,6 +125,19 @@
 # =============================================================================
 # ЖУРНАЛ АКТУАЛИЗАЦИИ / ИСТОЧНИКИ
 # =============================================================================
+# 2026-12-01 — KinoPub split routing / версия 1.24.
+# KinoPub (Кинопаб) — онлайн-видеосервис: сайт kino.watch и его поддомены
+# явно направлены через PROXY; CDN cdntogo.net и его поддомены — DIRECT
+# для разгрузки VPN при просмотре фильмов и сериалов.
+# Основание: PacketTunnel-20261201000614.log, 00:06–01:05: 88 успешных
+# CDN-соединений через FINAL,PROXY, 8 динамических CDN-хостов, DIRECT не наблюдался.
+# IP CDN не закрепляются: доменные правила охватывают динамические поддомены.
+# Зона влияния: все обращения к двум указанным DNS-зонам, в том числе
+# возможный сторонний трафик на cdntogo.net. Риски: блокировка CDN провайдером
+# или привязка видеосессии к IP авторизации. Прямое воспроизведение не проверено.
+# [Host], глобальная DNS-схема, remote.conf и остальные правила не менялись.
+# Rollback: удалить оба правила KinoPub и восстановить предыдущую версию модуля.
+#
 # 2026-11-23 — AEZA TorrServer port-specific DIRECT / версия 1.23.
 # Добавлено составное правило IP-CIDR + DST-PORT для 176.124.207.107:8090:
 # только клиентские соединения с TorrServer идут DIRECT; остальные порты IP
@@ -467,6 +481,10 @@ IP-CIDR,31.77.158.107/32,PROXY,no-resolve
 # 02) PROXY SERVICES
 # ==================================================
 
+# --- KinoPub / Кинопаб PROXY ---
+# Сайт онлайн-видеосервиса и его поддомены; доступ через VPN.
+DOMAIN-SUFFIX,kino.watch,PROXY
+
 # --- Xiaomi / Mi Home / Mijia Camera PROXY ---
 DOMAIN-SUFFIX,mi.com,PROXY
 DOMAIN-SUFFIX,xiaomi.net,PROXY
@@ -645,6 +663,10 @@ DOMAIN-SUFFIX,trae.ai,PROXY
 # ==================================================
 # 03) DIRECT SERVICES
 # ==================================================
+
+# --- KinoPub / Кинопаб CDN DIRECT ---
+# CDN видеотрансляций фильмов и сериалов; загрузка видео без VPN.
+DOMAIN-SUFFIX,cdntogo.net,DIRECT
 
 # --- TEMPORARY INCY/HAPP AUTO-SYNC E2E CANARY (remove after test) ---
 DOMAIN,vpnall-routing-e2e-2.test,DIRECT
